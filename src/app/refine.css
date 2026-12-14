@@ -72,6 +72,7 @@
 
 .center-stage {
   margin: 0 auto;
+  max-width: 760px;
 }
 
 @media (min-width: 640px) {
@@ -105,21 +106,26 @@
 
 /* 4. Subject photo + clouds stay responsive and clear of the face */
 .cloud-subject-wrap {
-  width: clamp(258px, 30vw, 430px);
-  height: clamp(228px, 27vw, 372px);
+  width: clamp(300px, 34vw, 540px);
+  height: clamp(268px, 30vw, 480px);
+  max-width: 92vw;
 }
 
 .fluffy-cloud {
   top: auto;
   bottom: 4%;
-  left: clamp(-190px, -14vw, -70px);
-  width: clamp(190px, 22vw, 320px);
-  height: clamp(70px, 8vw, 112px);
-  opacity: 0.72;
+  left: clamp(-230px, -16vw, -90px);
+  width: clamp(220px, 24vw, 360px);
+  height: clamp(80px, 9vw, 126px);
+  opacity: 0.7;
   z-index: 1;
 }
 
 @media (max-width: 767px) {
+  .cloud-subject-wrap {
+    width: clamp(260px, 82vw, 340px);
+    height: clamp(232px, 73vw, 302px);
+  }
   .fluffy-cloud {
     left: -60px;
     width: 190px;
@@ -140,8 +146,8 @@
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .cloud-subject-wrap {
-    width: 360px;
-    height: 312px;
+    width: 420px;
+    height: 372px;
   }
 }
 

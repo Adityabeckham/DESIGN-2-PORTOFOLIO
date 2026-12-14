@@ -129,7 +129,7 @@ export default function Hero() {
                 src="/assets/images/profile/Pemuda Bekerja Santai di Atas Awan.png"
                 alt="Aditya Beckham bekerja santai di atas awan"
                 fill
-                sizes="(max-width: 768px) 320px, (max-width: 1280px) 400px, 460px"
+                sizes="(max-width: 768px) 340px, (max-width: 1280px) 440px, 540px"
                 priority
                 className="cloud-subject-img"
               />
