@@ -1,0 +1,177 @@
+/* ==========================================================================
+   CLOUD FIELD — awan lembut tersebar di seluruh tinggi halaman
+   (setiap section punya awan; bergerak halus + parallax saat scroll)
+   ========================================================================== */
+
+body {
+  position: relative;
+}
+
+.cloud-field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+.cloud-band {
+  position: absolute;
+  width: calc(360px * var(--cloud-scale, 1));
+  height: calc(150px * var(--cloud-scale, 1));
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.cloud-band--left {
+  left: calc(-130px * var(--cloud-scale, 1));
+}
+
+.cloud-band--right {
+  right: calc(-130px * var(--cloud-scale, 1));
+}
+
+.cloud-band--center {
+  left: calc(50% - 180px * var(--cloud-scale, 1));
+}
+
+.cloud-band-inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 62%;
+  animation: cloudSway var(--drift-duration, 8s) ease-in-out infinite alternate;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+.cloud-band--flip .cloud-band-inner {
+  animation-name: cloudSwayFlip;
+}
+
+.cloud-belly {
+  position: absolute;
+  bottom: 8%;
+  left: 7%;
+  right: 7%;
+  height: 46%;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at 50% 22%,
+    #ffffff 0%,
+    #fbfdff 45%,
+    #eef4fa 74%,
+    #dfe9f3 100%
+  );
+}
+
+.cloud-puff {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 36% 30%,
+    #ffffff 0%,
+    #fcfdff 44%,
+    #f2f7fc 72%,
+    #e4edf6 100%
+  );
+}
+
+.cp1 {
+  width: 33%;
+  height: 62%;
+  left: 4%;
+  bottom: 26%;
+}
+
+.cp2 {
+  width: 40%;
+  height: 80%;
+  left: 22%;
+  bottom: 30%;
+}
+
+.cp3 {
+  width: 34%;
+  height: 70%;
+  left: 50%;
+  bottom: 34%;
+}
+
+.cp4 {
+  width: 22%;
+  height: 46%;
+  right: 4%;
+  bottom: 26%;
+}
+
+/* Kedalaman: awan jauh lebih lembut, awan dekat lebih jelas.
+   Opasitas dijaga cukup rendah supaya teks putih tetap terbaca di atasnya. */
+.cloud-band--far .cloud-band-inner {
+  filter: blur(3.5px);
+  opacity: 0.3;
+}
+
+.cloud-band--mid .cloud-band-inner {
+  filter: blur(1.2px);
+  opacity: 0.44;
+}
+
+.cloud-band--near .cloud-band-inner {
+  opacity: 0.6;
+  filter: drop-shadow(0 18px 28px rgba(22, 48, 74, 0.12));
+}
+
+[data-theme="dark"] .cloud-band--far .cloud-band-inner {
+  opacity: 0.14;
+}
+
+[data-theme="dark"] .cloud-band--mid .cloud-band-inner {
+  opacity: 0.24;
+}
+
+[data-theme="dark"] .cloud-band--near .cloud-band-inner {
+  opacity: 0.3;
+}
+
+@keyframes cloudSway {
+  0% {
+    transform: translate3d(-8px, 0, 0) rotate(-0.6deg);
+  }
+  100% {
+    transform: translate3d(10px, -6px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes cloudSwayFlip {
+  0% {
+    transform: translate3d(8px, 0, 0) rotate(0.6deg) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-10px, -6px, 0) rotate(-0.6deg) scaleX(-1);
+  }
+}
+
+@media (max-width: 767px) {
+  .cloud-band {
+    width: calc(280px * var(--cloud-scale, 1));
+    height: calc(118px * var(--cloud-scale, 1));
+  }
+
+  .cloud-band--left {
+    left: calc(-110px * var(--cloud-scale, 1));
+  }
+
+  .cloud-band--right {
+    right: calc(-110px * var(--cloud-scale, 1));
+  }
+
+  .cloud-band--center {
+    left: calc(50% - 140px * var(--cloud-scale, 1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-band-inner {
+    animation: none !important;
+  }
+}

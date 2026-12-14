@@ -7,7 +7,7 @@ export default function ScrollObserver() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    // 1. Scroll Reveal across all sections & cards
+    // 1. Scroll reveal across all sections & cards
     const revealElements = document.querySelectorAll<HTMLElement>('.reveal-on-scroll');
     const observer = new IntersectionObserver(
       (entries) => {
@@ -22,11 +22,24 @@ export default function ScrollObserver() {
 
     revealElements.forEach((el) => observer.observe(el));
 
-    // 2. Scroll Progress Bar + Cloud Scroll Parallax + Back-to-top
+    // 2. Progress bar, back-to-top, and cloud parallax driven by scroll
     const progressEl = document.getElementById('scroll-progress');
-    const cloudLayers = document.querySelectorAll<HTMLElement>('[data-scroll-cloud]');
+    const cloudLayers = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-cloud-parallax]')
+    ).map((el) => ({
+      el,
+      speed: parseFloat(el.getAttribute('data-cloud-parallax') || '0.05'),
+    }));
 
-    const onScroll = () => {
+    const reduceMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let lastScrollY = window.scrollY || 0;
+    let framed = false;
+
+    const paint = () => {
+      framed = false;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
@@ -35,20 +48,34 @@ export default function ScrollObserver() {
         progressEl.style.width = `${pct}%`;
       }
 
-      setShowTop(scrollTop > 380);
+      const velocity = scrollTop - lastScrollY;
+      lastScrollY = scrollTop;
 
-      cloudLayers.forEach((el) => {
-        const speed = parseFloat(el.getAttribute('data-scroll-cloud') || '0.08');
-        el.style.transform = `translate3d(0, ${-scrollTop * speed}px, 0)`;
-      });
+      // Cloud drift: slow layers lag behind, plus a gentle tilt with scroll speed
+      if (!reduceMotion) {
+        const tilt = Math.max(Math.min(velocity * 0.05, 3.2), -3.2);
+        cloudLayers.forEach(({ el, speed }) => {
+          el.style.transform = `translate3d(0, ${scrollTop * speed}px, 0) rotate(${tilt}deg)`;
+        });
+      }
     };
 
-    onScroll();
+    const onScroll = () => {
+      setShowTop((window.scrollY || 0) > 380);
+      if (!framed) {
+        framed = true;
+        window.requestAnimationFrame(paint);
+      }
+    };
+
+    paint();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
 
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, []);
 

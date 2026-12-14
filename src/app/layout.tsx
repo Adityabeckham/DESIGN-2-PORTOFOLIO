@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { Anton, Plus_Jakarta_Sans, Caveat, Kalam, Fira_Code } from 'next/font/google';
 import './globals.css';
 import './refine.css';
+import './clouds.css';
 import {
   Navbar,
   Footer,
   PaperPlaneRunner,
   CustomCursor,
   ScrollObserver,
+  CloudField,
   InlineScript,
 } from '@/components';
 
@@ -119,14 +121,8 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {/* Global Continuous Sky & Drifting Clouds */}
-        <div className="sky-atmosphere-layer" aria-hidden="true">
-          <div className="atmo-cloud atmo-cloud-1" data-scroll-cloud="0.06" />
-          <div className="atmo-cloud atmo-cloud-2" data-scroll-cloud="0.09" />
-          <div className="atmo-cloud atmo-cloud-3" data-scroll-cloud="0.05" />
-          <div className="atmo-cloud atmo-cloud-4" data-scroll-cloud="0.08" />
-          <div className="atmo-cloud atmo-cloud-5" data-scroll-cloud="0.04" />
-        </div>
+        {/* Awan tersebar di seluruh halaman, bergerak halus dan berparallax saat scroll */}
+        <CloudField />
         <ScrollObserver />
         <PaperPlaneRunner />
         <CustomCursor />
