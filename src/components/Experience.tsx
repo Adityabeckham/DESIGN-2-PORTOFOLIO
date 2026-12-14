@@ -54,57 +54,89 @@ const experiences = [
       'Built responsive web interfaces using HTML, CSS, and JavaScript following modern web practices.',
       'Applied clean coding principles, structured programming, and client-side web architecture.'
     ],
-    tags: ['HTML5', 'CSS3', 'JavaScript',]
+    tags: ['HTML5', 'CSS3', 'JavaScript']
   }
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="journey-section">
-      <div className="container">
-        <div className="section-header reveal">
-          <p className="section-subtitle">career &amp; learning path</p>
-          <h2 className="section-title">
-            <JelloTitle text="</Experience> 💼" />
+    <section id="experience" className="sky-section py-20 md:py-24 px-5 md:px-10">
+      <div className="max-w-[1000px] mx-auto">
+        <div className="mb-14 text-center max-w-2xl mx-auto reveal-on-scroll">
+          <span className="wingly-pill-badge mb-3">career &amp; learning path</span>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white drop-shadow-sm">
+            <JelloTitle text="</Experience>" />
           </h2>
         </div>
 
-        <div className="timeline">
-          <div className="timeline-line" />
+        <div className="relative">
+          {/* Vertical Timeline Spine */}
+          <div
+            className="hidden md:block absolute left-1/2 top-0 bottom-0 w-[3px] -translate-x-1/2 rounded-full"
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.65) 0%, #e4fa6e 50%, rgba(255,255,255,0.65) 100%)' }}
+            aria-hidden="true"
+          />
+          <div
+            className="md:hidden absolute left-5 top-0 bottom-0 w-[3px] rounded-full"
+            style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.65) 0%, #e4fa6e 50%, rgba(255,255,255,0.65) 100%)' }}
+            aria-hidden="true"
+          />
 
-          {experiences.map((exp, index) => (
-            <div key={exp.num} className={`timeline-item ${index % 2 !== 0 ? 'right' : ''} reveal`}>
-              <div className="timeline-marker">{exp.num}</div>
-              <div className="timeline-content">
-                <div className="timeline-card">
-                  <div className="card-header">
-                    <h3>{exp.role}</h3>
-                    <p className="company">{exp.company}</p>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--color-text-accent)', marginBottom: '10px' }}>
-                      {exp.date}
-                    </p>
+          <div className="flex flex-col gap-10">
+            {experiences.map((exp, index) => {
+              const isRight = index % 2 !== 0;
+              return (
+                <div
+                  key={exp.num}
+                  className={`relative flex items-start reveal-on-scroll ${isRight ? 'md:justify-end' : 'md:justify-start'}`}
+                >
+                  {/* Number Marker */}
+                  <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-4 w-10 h-10 rounded-full bg-[#1d221c] text-[#e4fa6e] border-4 border-white/80 flex items-center justify-center font-bold text-xs shadow-lg z-10">
+                    {exp.num}
                   </div>
-                  {exp.summary && (
-                    <p style={{ fontSize: '0.875rem', color: 'var(--color-text-secondary)', marginBottom: '12px' }}>
-                      {exp.summary}
-                    </p>
-                  )}
-                  <ul className="card-list">
-                    {exp.desc.map((d, i) => (
-                      <li key={i}>{d}</li>
-                    ))}
-                  </ul>
-                  <div className="card-tags">
-                    {exp.tags.map((t) => (
-                      <span key={t} className="tag">
-                        {t}
-                      </span>
-                    ))}
+
+                  {/* Card */}
+                  <div className="w-full pl-14 md:pl-0 md:w-[calc(50%-36px)]">
+                    <div className="wingly-card p-6 hover:-translate-y-1">
+                      <div className="mb-3">
+                        <h3 className="text-lg font-bold mb-1">{exp.role}</h3>
+                        <p className="text-sm font-medium opacity-75">{exp.company}</p>
+                        <p className="text-xs font-semibold text-[#2b6bb0] dark:text-[#e4fa6e] mt-1" style={{ fontFamily: 'var(--font-mono)' }}>
+                          {exp.date}
+                        </p>
+                      </div>
+
+                      {exp.summary && (
+                        <p className="text-sm opacity-80 leading-relaxed mb-3">
+                          {exp.summary}
+                        </p>
+                      )}
+
+                      <ul className="space-y-1.5 text-sm opacity-80 mb-4">
+                        {exp.desc.map((d, i) => (
+                          <li key={i} className="relative pl-4 leading-relaxed">
+                            <span className="absolute left-0 text-[#2b8378] dark:text-[#e4fa6e] font-bold">▸</span>
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {exp.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#1d221c] text-[#e4fa6e]"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

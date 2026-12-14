@@ -1,15 +1,22 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Caveat, Kalam, Fira_Code } from 'next/font/google';
+import { Anton, Plus_Jakarta_Sans, Caveat, Kalam, Fira_Code } from 'next/font/google';
 import './globals.css';
+import './refine.css';
 import {
   Navbar,
   Footer,
   PaperPlaneRunner,
-  InteractiveBackground,
   CustomCursor,
   ScrollObserver,
   InlineScript,
 } from '@/components';
+
+const anton = Anton({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-anton',
+  display: 'swap',
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -92,7 +99,7 @@ export default function RootLayout({
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`paper-texture ${plusJakartaSans.variable} ${caveat.variable} ${kalam.variable} ${firaCode.variable}`}
+      className={`scroll-smooth ${anton.variable} ${plusJakartaSans.variable} ${caveat.variable} ${kalam.variable} ${firaCode.variable}`}
     >
       <head>
         <InlineScript
@@ -101,8 +108,7 @@ export default function RootLayout({
             try {
               var savedTheme = localStorage.getItem('portfolio-theme');
               if (!savedTheme) {
-                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                savedTheme = prefersDark ? 'dark' : 'light';
+                savedTheme = 'light';
               }
               document.documentElement.setAttribute('data-theme', savedTheme);
             } catch (err) {
@@ -113,12 +119,19 @@ export default function RootLayout({
         />
       </head>
       <body>
+        {/* Global Continuous Sky & Drifting Clouds */}
+        <div className="sky-atmosphere-layer" aria-hidden="true">
+          <div className="atmo-cloud atmo-cloud-1" data-scroll-cloud="0.06" />
+          <div className="atmo-cloud atmo-cloud-2" data-scroll-cloud="0.09" />
+          <div className="atmo-cloud atmo-cloud-3" data-scroll-cloud="0.05" />
+          <div className="atmo-cloud atmo-cloud-4" data-scroll-cloud="0.08" />
+          <div className="atmo-cloud atmo-cloud-5" data-scroll-cloud="0.04" />
+        </div>
         <ScrollObserver />
-        <InteractiveBackground />
         <PaperPlaneRunner />
         <CustomCursor />
         <Navbar />
-        <main>{children}</main>
+        <main className="relative z-[2]">{children}</main>
         <Footer />
       </body>
     </html>

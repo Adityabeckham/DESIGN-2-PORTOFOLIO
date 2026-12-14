@@ -121,7 +121,7 @@ export default function DraggableStickyNote({
       ref={noteRef}
       className={`sticky-note-card note-theme-${note.color} ${isDragging ? 'dragging' : ''}`}
       style={{
-        transform: `translate(${posRef.current.x}px, ${posRef.current.y}px) rotate(${initialRotation}deg)`,
+        transform: `rotate(${initialRotation}deg)`,
         cursor: isDragging ? 'grabbing' : 'grab',
         zIndex: 1,
         transition: 'transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.2s ease',

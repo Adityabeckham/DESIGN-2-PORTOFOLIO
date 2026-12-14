@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Wingly Style UI Slicing</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Anton untuk Display & Plus Jakarta Sans untuk UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --lime: #e4fa6e;
+      --dark-card: #1d221c;
+      --dark-card-border: rgba(255, 255, 255, 0.08);
+      --text-dark: #141a14;
+      --font-display: 'Anton', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+      background-color: #d9f3a8;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       1. SKY TO MEADOW GRADIENT CANVAS
+    ========================================= */
+    .sky-canvas {
+      position: relative;
+      width: 100%;
+      min-height: 105vh;
+      background: linear-gradient(
+        180deg,
+        #3576b8 0%,
+        #4c8ec9 28%,
+        #77b4df 58%,
+        #a8d5cf 76%,
+        #b8e396 89%,
+        #d4f09c 100%
+      );
+      overflow: hidden;
+      padding-bottom: 80px;
+    }
+
+    /* Awan Kabur di Sisi Kiri & Kanan Bawah */
+    .soft-cloud-left {
+      position: absolute;
+      top: 16%;
+      left: -100px;
+      width: 340px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 22%, rgba(255,255,255,0) 72%);
+      filter: blur(18px);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .soft-cloud-bottom-right {
+      position: absolute;
+      bottom: -40px;
+      right: -80px;
+      width: 420px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(255,255,255,0.85) 25%, rgba(255,255,255,0) 70%);
+      filter: blur(22px);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =========================================
+       2. HERO TYPOGRAPHY & LAYERING
+    ========================================= */
+    .hero-title {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: clamp(64px, 10.5vw, 142px);
+      line-height: 0.91;
+      text-align: center;
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      user-select: none;
+      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Doodle Awan Kecil */
+    .doodle-cloud {
+      position: absolute;
+      width: 68px;
+      z-index: 4;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Center Stage (Sayap + Subjek + Awan + CTA) */
+    .center-stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 640px;
+      height: 460px;
+      margin-top: -95px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .wings-svg {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 360px;
+      z-index: 1;
+      animation: flapWings 3.5s ease-in-out infinite;
+    }
+
+    /* Awan Fluffy CSS Layered */
+    .fluffy-cloud {
+      position: absolute;
+      bottom: 24px;
+      width: 520px;
+      height: 165px;
+      z-index: 3;
+      filter: drop-shadow(0 28px 34px rgba(34, 65, 45, 0.22));
+    }
+
+    .cloud-base {
+      position: absolute;
+      bottom: 0;
+      left: 25px;
+      width: 470px;
+      height: 105px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 50% 25%, #ffffff 45%, #e8eef5 85%, #d5dfeb 100%);
+    }
+
+    .puff {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 30%, #ffffff 50%, #ebf0f7 90%);
+    }
+
+    .p1 { width: 130px; height: 130px; left: 10px; bottom: 12px; }
+    .p2 { width: 170px; height: 170px; left: 95px; bottom: 25px; }
+    .p3 { width: 190px; height: 190px; left: 210px; bottom: 32px; }
+    .p4 { width: 145px; height: 145px; right: 45px; bottom: 18px; }
+    .p5 { width: 105px; height: 105px; right: 5px; bottom: 8px; }
+
+    /* Dark Cards */
+    .dark-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-card-border);
+      border-radius: 22px;
+      color: #ffffff;
+      box-shadow: 0 24px 48px rgba(13, 22, 15, 0.25);
+    }
+
+    /* Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes flapWings {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.04) translateY(-4px); }
+    }
+
+    @media (max-width: 1024px) {
+      .center-stage {
+        margin-top: -45px;
+        height: 410px;
+      }
+      .fluffy-cloud {
+        width: 360px;
+      }
+      .cloud-base {
+        width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Atmosfer Langit ke Hijau -->
+  <div class="sky-canvas">
+    <!-- Awan Kabur Dekorasi -->
+    <div class="soft-cloud-left"></div>
+    <div class="soft-cloud-bottom-right"></div>
+
+    <!-- Navbar -->
+    <header class="relative z-20 max-w-[1320px] mx-auto px-6 md:px-10 py-7 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 no-underline">
+        <span style="font-family: var(--font-display); color: var(--lime);" class="text-3xl tracking-wide">W</span>
+        <span class="font-bold text-2xl text-white tracking-tight">wingly</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-9">
+        <a href="#work" class="text-white/90 hover:text-[#e4fa6e] text-sm font-medium transition-colors">How it works</a>
+        <a href="#projects" class="text-white/90 hover:text-[#e4fa6e] text-sm font-medium transition-colors">Projects</a>
+        <a href="#skills" class="text-white/90 hover:text-[#e4fa6e] text-sm font-medium transition-colors">Skills</a>
+        <a href="#contact" class="text-white/90 hover:text-[#e4fa6e] text-sm font-medium transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Tombol Ganti Foto Subjek -->
+        <button id="togglePhotoBtn" class="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur-md transition cursor-pointer">
+          Ganti Foto Subjek
+        </button>
+        <a href="#contact" class="px-6 py-2.5 border-[1.5px] border-white/75 rounded-full text-white hover:bg-[#e4fa6e] hover:border-[#e4fa6e] hover:text-[#141a14] text-sm font-semibold transition-all">
+          Get started
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="relative max-w-[1320px] mx-auto px-6 md:px-10 pt-2 flex flex-col items-center">
+      
+      <!-- Tipografi Raksasa di Belakang Subjek -->
+      <h1 class="hero-title mt-3" data-parallax="0.025">
+        CREATIVE DEV<br />PORTFOLIO
+      </h1>
+
+      <!-- Doodle Awan Kecil Kiri & Kanan -->
+      <svg class="doodle-cloud hidden sm:block" style="top: 120px; left: 18%;" viewBox="0 0 100 50" fill="none">
+        <path d="M22 40H78C86 40 92 34 92 26C92 19 86 13 79 13C77 6 70 2 62 2C54 2 47 7 45 14C42 12 38 11 34 11C24 11 16 19 16 29C12 30 10 33 10 36C10 39 15 40 22 40Z" fill="#FFFFFF" stroke="#181A18" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+
+      <svg class="doodle-cloud hidden sm:block" style="top: 380px; right: 26%; width: 58px; animation-delay: 1.5s;" viewBox="0 0 100 50" fill="none">
+        <path d="M22 40H78C86 40 92 34 92 26C92 19 86 13 79 13C77 6 70 2 62 2C54 2 47 7 45 14C42 12 38 11 34 11C24 11 16 19 16 29C12 30 10 33 10 36C10 39 15 40 22 40Z" fill="#FFFFFF" stroke="#181A18" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- Area Tengah: Sayap Doodle + Subjek + Awan 3D -->
+      <div class="center-stage">
+        <!-- Sayap Kartun Kiri & Kanan -->
+        <svg class="wings-svg" viewBox="0 0 360 180" fill="none">
+          <!-- Sayap Kiri -->
+          <path d="M135 110 C95 60, 65 45, 58 68 C52 85, 78 102, 95 108 C65 102, 42 108, 45 124 C48 138, 76 136, 98 132 C74 138, 62 148, 68 158 C75 168, 105 155, 135 142" fill="#FFFFFF" stroke="#181A18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Garis Aksesoris Sayap Kiri -->
+          <path d="M48 82 C36 80, 28 86, 26 95" stroke="#181A18" stroke-width="3" stroke-linecap="round"/>
+          <path d="M38 102 C30 104, 26 110, 26 116" stroke="#181A18" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Sayap Kanan -->
+          <path d="M225 110 C265 60, 295 45, 302 68 C308 85, 282 102, 265 108 C295 102, 318 108, 315 124 C312 138, 284 136, 262 132 C286 138, 298 148, 292 158 C285 168, 255 155, 225 142" fill="#FFFFFF" stroke="#181A18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- Subjek Utama (Foto / Ilustrasi Karakter Duduk di Awan) -->
+        <div class="relative z-[2] w-[310px] h-[350px] flex items-end justify-center mb-[52px]">
+          <img
+            id="subjectImage"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=650&q=85"
+            alt="Portfolio Subject"
+            class="w-[270px] h-[320px] object-cover rounded-[32px] shadow-2xl border-4 border-white/40 transition-all duration-300"
+          />
+        </div>
+
+        <!-- Awan Fluffy CSS Layered -->
+        <div class="fluffy-cloud">
+          <div class="puff p1"></div>
+          <div class="puff p2"></div>
+          <div class="puff p3"></div>
+          <div class="puff p4"></div>
+          <div class="puff p5"></div>
+          <div class="cloud-base"></div>
+        </div>
+
+        <!-- CTA Pill Mengambang di Depan Awan -->
+        <a href="#projects" class="relative z-[6] mb-[34px] inline-flex items-center gap-4 bg-[#e4fa6e] text-[#141a14] font-bold text-base py-2.5 pr-2.5 pl-7 rounded-full shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition-all group">
+          <span>Explore Projects</span>
+          <span class="w-10 h-10 rounded-full bg-[#1d221c] flex items-center justify-center transition-transform group-hover:rotate-45">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E4FA6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- Widget Kiri Bawah (Pengalaman & Kolaborasi) -->
+      <div class="lg:absolute lg:left-10 lg:bottom-11 z-10 flex flex-col gap-3.5 w-full max-w-[360px] lg:w-[250px] mt-4 lg:mt-0" data-parallax="0.045">
+        <!-- Kartu 1 -->
+        <div class="dark-card p-4 flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-green-400/15 flex items-center justify-center shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <p class="text-[13px] leading-snug text-white/90">
+            UI/UX Slicing & Frontend Architecture.
+          </p>
+        </div>
+
+        <!-- Kartu 2 -->
+        <div class="dark-card p-4 flex flex-col gap-4">
+          <div>
+            <h4 class="text-sm font-semibold mb-0.5">Collaborated Clients</h4>
+            <span class="text-xs text-white/45">Global startups & brands</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center">
+              <img src="https://i.pravatar.cc/60?img=11" alt="Client 1" class="w-7 h-7 rounded-full border-2 border-[#1d221c] object-cover">
+              <img src="https://i.pravatar.cc/60?img=32" alt="Client 2" class="w-7 h-7 rounded-full border-2 border-[#1d221c] object-cover -ml-2">
+              <span class="w-7 h-7 rounded-full border-2 border-[#1d221c] bg-white text-[#141a14] text-[10px] font-bold flex items-center justify-center -ml-2">+18</span>
+            </div>
+            <span class="text-[#e4fa6e] font-bold text-sm">100% Rate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Widget Kanan Atas (Project Stats & Virtual ID Card) -->
+      <div class="lg:absolute lg:right-10 lg:top-[165px] z-10 w-full max-w-[360px] lg:w-[250px] mt-4 lg:mt-0 relative" data-parallax="0.055">
+        <!-- Doodle Burung Hinggap -->
+        <svg class="hidden lg:block absolute -top-9 left-6 w-[54px] z-12" viewBox="0 0 60 45" fill="none">
+          <path d="M18 32 C12 32, 10 22, 16 14 C20 8, 28 8, 32 14 C35 18, 42 20, 48 18 C45 25, 38 32, 26 32 Z" fill="#FFFFFF" stroke="#181A18" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M13 17 L6 19 L13 21 Z" fill="#FACC15" stroke="#181A18" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="19" cy="16" r="2" fill="#181A18"/>
+          <path d="M22 32 L20 40 M27 32 L27 40" stroke="#181A18" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <div class="dark-card p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[13px] text-white/65">Coding hours</span>
+            <span class="bg-[#e4fa6e] text-[#141a14] text-[11px] font-bold px-3 py-1 rounded-full">Available</span>
+          </div>
+
+          <div class="flex items-baseline gap-1.5 mb-4">
+            <span class="text-[28px] font-bold text-[#e4fa6e] tracking-tight" id="counter">1,206</span>
+            <span class="text-xs font-semibold text-white/85">HRS</span>
+          </div>
+
+          <!-- Virtual Card Gradien Hijau -->
+          <div class="h-[118px] rounded-2xl p-3.5 flex flex-col justify-between relative overflow-hidden" style="background: linear-gradient(135deg, #5cc46b 0%, #3aa374 55%, #2b8378 100%);">
+            <span class="self-end text-[10px] font-semibold text-white/90">Creator Pass</span>
+            <div class="flex items-center justify-between">
+              <span class="text-xs tracking-wider font-semibold text-white">•••• 2026</span>
+              <div class="flex">
+                <span class="w-4 h-4 rounded-full bg-white/45"></span>
+                <span class="w-4 h-4 rounded-full bg-[#142d23]/65 -ml-1.5"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subheadline Bawah -->
+      <div class="mt-8 text-center z-6">
+        <h2 class="text-3xl md:text-[42px] font-semibold leading-[1.15] text-[#141a14] tracking-tight">
+          Give your digital ideas<br>wings for seamless<br>experiences
+        </h2>
+      </div>
+    </main>
+  </div>
+
+  <!-- Section Tambahan untuk Portfolio (Scroll ke bawah) -->
+  <section id="projects" class="bg-[#f6faef] py-24 px-6 md:px-10 rounded-t-[40px] -mt-6 relative z-15">
+    <div class="max-w-[1200px] mx-auto">
+      <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block bg-[#1d221c] text-[#e4fa6e] text-xs font-bold px-3.5 py-1.5 rounded-full mb-3">
+            SELECTED WORK
+          </span>
+          <h3 class="text-3xl md:text-4xl font-bold tracking-tight text-[#141a14]">Featured Projects</h3>
+        </div>
+        <p class="text-sm text-[#525c52] max-w-md">
+          Koleksi proyek pilihan dengan fokus pada detail visual, performa tinggi, dan animasi interaktif.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <article class="bg-white rounded-3xl p-5 border border-[#141a14]/10 hover:-translate-y-1.5 hover:shadow-xl transition-all">
+          <div class="h-48 rounded-2xl p-5 flex items-end text-white font-bold text-xs mb-5" style="background: linear-gradient(135deg, #3576b8, #5cc46b);">
+            <span>01 / FINTECH UI SLICING</span>
+          </div>
+          <h4 class="text-xl font-bold mb-2 text-[#141a14]">Wingly Neobank Web</h4>
+          <p class="text-sm text-[#525c52] leading-relaxed mb-5">
+            Implementasi antarmuka perbankan modern dengan atmosfer gradien langit, doodle vektor, dan micro-interactions.
+          </p>
+          <a href="#contact" class="font-bold text-sm text-[#141a14] hover:underline">Lihat Studi Kasus →</a>
+        </article>
+
+        <article class="bg-white rounded-3xl p-5 border border-[#141a14]/10 hover:-translate-y-1.5 hover:shadow-xl transition-all">
+          <div class="h-48 rounded-2xl p-5 flex items-end text-white font-bold text-xs mb-5" style="background: linear-gradient(135deg, #1d221c, #3aa374);">
+            <span>02 / CREATIVE DASHBOARD</span>
+          </div>
+          <h4 class="text-xl font-bold mb-2 text-[#141a14]">CloudFlow Analytics</h4>
+          <p class="text-sm text-[#525c52] leading-relaxed mb-5">
+            Dashboard SaaS real-time dengan sistem kartu modular gelap dan visualisasi data interaktif.
+          </p>
+          <a href="#contact" class="font-bold text-sm text-[#141a14] hover:underline">Lihat Studi Kasus →</a>
+        </article>
+
+        <article class="bg-white rounded-3xl p-5 border border-[#141a14]/10 hover:-translate-y-1.5 hover:shadow-xl transition-all">
+          <div class="h-48 rounded-2xl p-5 flex items-end text-[#141a14] font-bold text-xs mb-5" style="background: linear-gradient(135deg, #4c8ec9, #a8d5cf);">
+            <span>03 / DESIGN SYSTEM</span>
+          </div>
+          <h4 class="text-xl font-bold mb-2 text-[#141a14]">LimeUI Component Kit</h4>
+          <p class="text-sm text-[#525c52] leading-relaxed mb-5">
+            Pustaka komponen UI responsif berbasis Tailwind CSS & Vanilla JS dengan tipografi display ekspresif.
+          </p>
+          <a href="#contact" class="font-bold text-sm text-[#141a14] hover:underline">Lihat Studi Kasus →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer Section -->
+  <footer id="contact" class="bg-[#1d221c] text-white py-16 px-6 md:px-10">
+    <div class="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h3 class="text-2xl md:text-3xl font-bold mb-2">Siap berkolaborasi di proyek berikutnya?</h3>
+        <p class="text-white/60 text-sm">Mari wujudkan desain UI impianmu menjadi kode yang presisi.</p>
+      </div>
+      <a href="mailto:hello@winglyportfolio.dev" class="px-7 py-3.5 rounded-full bg-[#e4fa6e] text-[#141a14] font-bold text-sm hover:scale-105 transition">
+        Hubungi Saya →
+      </a>
+    </div>
+  </footer>
+
+  <!-- Input File Tersembunyi untuk Upload Foto Subjek Sendiri -->
+  <input type="file" id="photoUploader" accept="image/*" class="hidden" />
+
+  <script>
+    // 1. Efek Parallax Halus Mengikuti Gerakan Mouse
+    document.addEventListener('mousemove', (e) => {
+      const moveX = (e.clientX - window.innerWidth / 2);
+      const moveY = (e.clientY - window.innerHeight / 2);
+
+      document.querySelectorAll('[data-parallax]').forEach((el) => {
+        const speed = parseFloat(el.getAttribute('data-parallax'));
+        const x = moveX * speed;
+        const y = moveY * speed;
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    });
+
+    // 2. Animasi Angka Count-Up saat Halaman Dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      const counterEl = document.getElementById('counter');
+      if (!counterEl) return;
+
+      const target = 1206;
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function updateCounter(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentVal = Math.floor(eased * target);
+
+        counterEl.textContent = currentVal.toLocaleString('en-US');
+
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        }
+      }
+
+      requestAnimationFrame(updateCounter);
+    });
+
+    // 3. Fitur Ganti Foto Subjek Langsung di Preview
+    const toggleBtn = document.getElementById('togglePhotoBtn');
+    const photoUploader = document.getElementById('photoUploader');
+    const subjectImage = document.getElementById('subjectImage');
+
+    toggleBtn.addEventListener('click', () => {
+      photoUploader.click();
+    });
+
+    photoUploader.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        subjectImage.src = event.target.result;
+        // Jika foto PNG transparan diupload, hilangkan bingkai kotak agar menyatu dengan awan
+        if (file.type === 'image/png') {
+          subjectImage.classList.remove('rounded-[32px]', 'shadow-2xl', 'border-4', 'border-white/40');
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

@@ -11,35 +11,36 @@ export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
 
   return (
-    <section id="certificates" className="certificates-section">
-      <div className="container">
-        <div className="section-header reveal">
-          <p className="section-subtitle">credentials &amp; licenses</p>
-          <h2 className="section-title">
-            <JelloTitle text="</Certificates> 📜" />
+    <section id="certificates" className="sky-section py-20 md:py-24 px-5 md:px-10">
+      <div className="max-w-[1200px] mx-auto">
+        <div className="mb-12 text-center max-w-2xl mx-auto reveal-on-scroll">
+          <span className="wingly-pill-badge mb-3">credentials &amp; licenses</span>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white drop-shadow-sm">
+            <JelloTitle text="</Certificates>" />
           </h2>
         </div>
 
-        <div className="certificates-grid reveal">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll">
           {certificatesData.map((cert) => (
             <TiltCard
               key={cert.id}
-              className="certificate-card"
+              className="wingly-card p-4 flex flex-col cursor-pointer hover:shadow-xl transition-all group"
               onClick={() => setSelectedCert(cert)}
-              style={{ cursor: 'pointer' }}
             >
-              <div className="cert-img-wrapper">
+              <div className="relative h-48 w-full rounded-2xl overflow-hidden mb-3.5 bg-[#e6eff7] dark:bg-[#252c24]">
                 <Image
                   src={cert.image}
                   alt={cert.title}
-                  width={320}
-                  height={200}
-                  style={{ width: '100%', height: 'auto', objectFit: 'cover', borderRadius: '12px' }}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 380px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="cert-info" style={{ padding: '12px 4px' }}>
-                <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--color-text-primary)' }}>{cert.title}</h4>
-                <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{cert.issuer}</p>
+              <div className="px-1 pb-1">
+                <h4 className="text-base font-bold leading-snug mb-1">{cert.title}</h4>
+                <p className="text-xs font-semibold text-[#2b6bb0] dark:text-[#e4fa6e]">
+                  {cert.issuer}
+                </p>
               </div>
             </TiltCard>
           ))}
@@ -49,60 +50,35 @@ export default function Certificates() {
       {/* Certificate Lightbox Modal */}
       {selectedCert && (
         <div
-          className="modal-backdrop active"
+          className="fixed inset-0 bg-black/80 backdrop-blur-md z-[9999] flex items-center justify-center p-5"
           onClick={() => setSelectedCert(null)}
           aria-hidden="true"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0,0,0,0.85)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px'
-          }}
         >
           <div
-            className="modal-content"
+            className="dark-card relative max-w-[850px] w-full p-6 md:p-7"
             onClick={(e) => e.stopPropagation()}
-            style={{
-              position: 'relative',
-              maxWidth: '850px',
-              width: '100%',
-              backgroundColor: 'var(--color-bg-card)',
-              borderRadius: '20px',
-              padding: '24px',
-              boxShadow: '0 25px 50px rgba(0,0,0,0.5)'
-            }}
           >
             <button
               onClick={() => setSelectedCert(null)}
               aria-label="Close Lightbox"
-              style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                background: 'none',
-                border: 'none',
-                fontSize: '1.5rem',
-                cursor: 'pointer',
-                color: 'var(--color-text-primary)'
-              }}
+              type="button"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-[#e4fa6e] hover:text-[#141a14] text-white flex items-center justify-center text-base cursor-pointer transition"
             >
               ✕
             </button>
-            <h3 style={{ marginBottom: '16px', fontSize: '1.25rem', fontWeight: 700 }}>{selectedCert.title}</h3>
-            <div style={{ position: 'relative', width: '100%', height: 'auto', maxHeight: '70vh' }}>
+            <h3 className="mb-4 pr-10 text-lg md:text-xl font-bold text-white">
+              {selectedCert.title}
+            </h3>
+            <div className="relative w-full h-[58vh] max-h-[520px] rounded-2xl overflow-hidden bg-black/40">
               <Image
                 src={selectedCert.image}
                 alt={selectedCert.title}
-                width={800}
-                height={550}
-                style={{ width: '100%', height: 'auto', maxHeight: '65vh', objectFit: 'contain', borderRadius: '12px' }}
+                fill
+                sizes="850px"
+                className="object-contain"
               />
             </div>
-            <p style={{ marginTop: '12px', fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
+            <p className="mt-3 text-sm text-[#e4fa6e] font-semibold">
               Issued by: {selectedCert.issuer}
             </p>
           </div>

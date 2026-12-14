@@ -92,10 +92,10 @@ export default function PaperPlaneRunner() {
           id="paper-plane-thread-path"
           d=""
           fill="none"
-          stroke="#df513b"
+          stroke="rgba(255, 255, 255, 0.65)"
           strokeWidth="2"
           strokeDasharray="5 5"
-          strokeOpacity="0.75"
+          strokeOpacity="0.8"
         />
       </svg>
 
@@ -107,11 +107,11 @@ export default function PaperPlaneRunner() {
         className="paper-plane-container"
         title="Paper plane gliding down with scroll"
       >
-        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M45 5L3 22l17 5 4 16z" fill="#df513b" stroke="#2a241d" strokeWidth="2.5" strokeLinejoin="round" />
-          <path d="M45 5L20 27" stroke="#2a241d" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M20 27l4 16" stroke="#2a241d" strokeWidth="2" strokeLinejoin="round" />
-          <path d="M45 5L24 43" stroke="#2a241d" strokeWidth="1.5" strokeOpacity="0.4" strokeLinecap="round" />
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M45 5L3 22l17 5 4 16z" fill="#e4fa6e" stroke="#181a18" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M45 5L20 27" stroke="#181a18" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M20 27l4 16" stroke="#181a18" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M45 5L24 43" stroke="#181a18" strokeWidth="1.5" strokeOpacity="0.4" strokeLinecap="round" />
         </svg>
         <div className="paper-plane-long-thread" />
       </div>

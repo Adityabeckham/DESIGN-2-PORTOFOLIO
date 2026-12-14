@@ -1,55 +1,74 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-
-const ALL_SECTION_CLASSES = [
-  'section-active-home',
-  'section-active-about',
-  'section-active-skills',
-  'section-active-experience',
-  'section-active-projects',
-  'section-active-certificates',
-  'section-active-guestbook',
-  'section-active-contact',
-] as const;
+import React, { useEffect, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
 
 export default function ScrollObserver() {
-  const lastActiveRef = useRef<string | null>(null);
+  const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>('section[id]');
-    if (sections.length === 0) return;
+    // 1. Scroll Reveal across all sections & cards
+    const revealElements = document.querySelectorAll<HTMLElement>('.reveal-on-scroll');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -40% 0px',
-      threshold: 0.2,
+    revealElements.forEach((el) => observer.observe(el));
+
+    // 2. Scroll Progress Bar + Cloud Scroll Parallax + Back-to-top
+    const progressEl = document.getElementById('scroll-progress');
+    const cloudLayers = document.querySelectorAll<HTMLElement>('[data-scroll-cloud]');
+
+    const onScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(Math.max((scrollTop / docHeight) * 100, 0), 100) : 0;
+
+      if (progressEl) {
+        progressEl.style.width = `${pct}%`;
+      }
+
+      setShowTop(scrollTop > 380);
+
+      cloudLayers.forEach((el) => {
+        const speed = parseFloat(el.getAttribute('data-scroll-cloud') || '0.08');
+        el.style.transform = `translate3d(0, ${-scrollTop * speed}px, 0)`;
+      });
     };
 
-    const bodyClassList = document.body.classList;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          if (id && id !== lastActiveRef.current) {
-            const toRemove = ALL_SECTION_CLASSES.filter((c) => c !== `section-active-${id}`);
-            bodyClassList.remove(...toRemove);
-            bodyClassList.add(`section-active-${id}`);
-            lastActiveRef.current = id;
-          }
-        }
-      });
-    }, observerOptions);
-
-    sections.forEach((s) => observer.observe(s));
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
-      sections.forEach((s) => observer.unobserve(s));
       observer.disconnect();
-      lastActiveRef.current = null;
+      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
-  return null;
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <div id="scroll-progress" aria-hidden="true" />
+      <button
+        id="back-to-top"
+        type="button"
+        onClick={scrollToTop}
+        className={showTop ? 'visible' : ''}
+        aria-label="Back to Top"
+        title="Back to Top"
+      >
+        <ArrowUp size={18} strokeWidth={2.5} />
+      </button>
+    </>
+  );
 }
