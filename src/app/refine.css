@@ -1,17 +1,26 @@
 /* ==========================================================================
-   REFINEMENTS — compact macOS navbar, tidy responsive hero grid,
+   REFINEMENTS — roomy macOS navbar, tidy responsive hero grid,
    cloud placement to the left, and clean section choreography
    ========================================================================== */
 
-/* 1. Navbar: slimmer capsule, tighter left cluster */
+/* 1. Navbar: capsule wide enough for every link + control inside the glass */
 .macos-glass-nav {
   padding: 10px 14px 0;
 }
 
 .macos-glass-bar {
-  max-width: 880px;
-  padding: 7px 12px;
+  max-width: 1120px;
+  padding: 9px 16px;
   border-radius: 9999px;
+  overflow: hidden;
+}
+
+/* Keep the whole cluster inside the capsule on every width */
+@media (max-width: 1279px) {
+  .macos-glass-bar {
+    max-width: 100%;
+    padding: 7px 12px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -19,12 +28,31 @@
     padding: 8px 10px 0;
   }
   .macos-glass-bar {
-    max-width: 100%;
     padding: 6px 10px;
   }
 }
 
-/* 2. Hero: predictable 3-column grid (no absolute overlaps) */
+/* 2. Hero greeting above the name */
+.wingly-hero-greet {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 4px 14px rgba(15, 36, 58, 0.22);
+  margin: 0 0 8px;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .wingly-hero-greet {
+    font-size: 16px;
+    letter-spacing: 0.24em;
+    margin-bottom: 10px;
+  }
+}
+
+/* 3. Hero: predictable 3-column grid (no absolute overlaps) */
 .hero-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -75,7 +103,7 @@
   }
 }
 
-/* 3. Subject photo + clouds stay responsive and clear of the face */
+/* 4. Subject photo + clouds stay responsive and clear of the face */
 .cloud-subject-wrap {
   width: clamp(258px, 30vw, 430px);
   height: clamp(228px, 27vw, 372px);
@@ -117,7 +145,7 @@
   }
 }
 
-/* 4. Soft interaction polish on cards */
+/* 5. Soft interaction polish on cards */
 .dark-card,
 .wingly-card {
   transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
@@ -127,7 +155,7 @@
   box-shadow: 0 22px 46px rgba(15, 36, 58, 0.2);
 }
 
-/* 5. Sections breathe consistently on every screen size */
+/* 6. Sections breathe consistently on every screen size */
 .sky-section {
   padding-left: clamp(16px, 4vw, 40px);
   padding-right: clamp(16px, 4vw, 40px);

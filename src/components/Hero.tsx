@@ -64,7 +64,7 @@ export default function Hero() {
       <div className="soft-cloud-far-left" aria-hidden="true" />
 
       <div className="relative max-w-[1280px] mx-auto px-5 md:px-10 pt-4">
-        {/* Judul raksasa + bubble jatuh */}
+        {/* Sapaan + judul raksasa + bubble jatuh */}
         <div className="relative w-full max-w-[920px] mx-auto flex flex-col items-center">
           {fallingBubbles.map((b, idx) => (
             <span
@@ -81,6 +81,8 @@ export default function Hero() {
               aria-hidden="true"
             />
           ))}
+
+          <p className="wingly-hero-greet">Hello 👋 I&apos;m</p>
 
           <h1 className="wingly-hero-title">
             <JelloTitle text="ADITYA" bubbleDrop delayOffset={0.04} />

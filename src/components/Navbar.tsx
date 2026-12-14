@@ -84,19 +84,19 @@ export default function Navbar() {
   return (
     <>
       <header className={`macos-glass-nav${isScrolled ? ' scrolled' : ''}`}>
-        <div className="macos-glass-bar flex items-center justify-between gap-2">
+        <div className="macos-glass-bar flex items-center justify-between gap-3">
           {/* Brand: ikon rapi + nama singkat ABF hijau stabilo */}
           <a
             href="#home"
             className="flex items-center gap-2 shrink-0 group"
             aria-label="ABF Portfolio Home"
           >
-            <span className="relative w-7 h-7 rounded-full overflow-hidden ring-1 ring-[#e4fa6e]/70 bg-[#1d221c] shrink-0 transition-transform group-hover:scale-105">
+            <span className="relative w-8 h-8 rounded-full overflow-hidden ring-1 ring-[#e4fa6e]/70 bg-[#1d221c] shrink-0 transition-transform group-hover:scale-105">
               <Image
                 src="/assets/images/profile/foto-me.png"
                 alt="ABF"
                 fill
-                sizes="28px"
+                sizes="32px"
                 className="object-cover"
                 priority
               />
@@ -107,19 +107,22 @@ export default function Navbar() {
                 color: 'var(--lime)',
                 letterSpacing: '0.14em',
               }}
-              className="text-[13px] md:text-sm leading-none"
+              className="text-[15px] md:text-base leading-none"
             >
               ABF
             </span>
           </a>
 
           {/* Links */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main Navigation">
+          <nav
+            className="hidden xl:flex items-center gap-0.5 min-w-0 flex-1 justify-center"
+            aria-label="Main Navigation"
+          >
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-2 xl:px-2.5 py-1.5 rounded-full text-[10px] xl:text-[11px] font-medium text-white/90 hover:text-[#e4fa6e] hover:bg-white/12 transition-colors whitespace-nowrap"
+                className="px-2.5 py-1.5 rounded-full text-xs xl:text-[13px] font-medium text-white/90 hover:text-[#e4fa6e] hover:bg-white/12 transition-colors whitespace-nowrap"
                 style={{ fontFamily: 'var(--font-mono)' }}
               >
                 {link.name}
@@ -128,10 +131,10 @@ export default function Navbar() {
           </nav>
 
           {/* Controls */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition cursor-pointer ${
+              className={`w-8 h-8 rounded-full flex items-center justify-center transition cursor-pointer ${
                 isPlaying
                   ? 'bg-[#e4fa6e] text-[#141a14]'
                   : 'bg-white/15 hover:bg-white/25 text-white ring-1 ring-white/25'
@@ -140,30 +143,30 @@ export default function Navbar() {
               title={isPlaying ? 'Pause background music' : 'Play background music'}
               aria-label={isPlaying ? 'Pause background music' : 'Play background music'}
             >
-              {isPlaying ? <Volume2 size={12} /> : <VolumeX size={12} />}
+              {isPlaying ? <Volume2 size={14} /> : <VolumeX size={14} />}
             </button>
             <button
               type="button"
-              className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white ring-1 ring-white/25 flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white ring-1 ring-white/25 flex items-center justify-center transition cursor-pointer"
               onClick={toggleTheme}
               title="Toggle Light/Dark Theme"
               aria-label={theme === 'light' ? 'Switch to Dark Theme' : 'Switch to Light Theme'}
             >
-              {theme === 'light' ? <Moon size={12} /> : <Sun size={12} />}
+              {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
             </button>
             <a
               href="#contact"
-              className="hidden sm:inline-flex px-3 py-1.5 bg-[#e4fa6e] hover:bg-white text-[#141a14] rounded-full text-[11px] font-bold transition-colors whitespace-nowrap"
+              className="hidden xl:inline-flex px-4 py-2 bg-[#e4fa6e] hover:bg-white text-[#141a14] rounded-full text-xs font-bold transition-colors whitespace-nowrap"
             >
               Let&apos;s Talk!
             </a>
             <button
               type="button"
-              className="lg:hidden w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white ring-1 ring-white/25 flex items-center justify-center transition cursor-pointer"
+              className="xl:hidden w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white ring-1 ring-white/25 flex items-center justify-center transition cursor-pointer"
               onClick={() => setIsDrawerOpen(true)}
               aria-label="Open Navigation Menu"
             >
-              <Menu size={15} />
+              <Menu size={16} />
             </button>
           </div>
         </div>
@@ -183,12 +186,12 @@ export default function Navbar() {
         <div>
           <div className="mobile-nav-header">
             <a href="#home" className="flex items-center gap-2" onClick={closeDrawer}>
-              <span className="relative w-7 h-7 rounded-full overflow-hidden ring-1 ring-[#e4fa6e]/70 bg-[#1d221c]">
+              <span className="relative w-8 h-8 rounded-full overflow-hidden ring-1 ring-[#e4fa6e]/70 bg-[#1d221c]">
                 <Image
                   src="/assets/images/profile/foto-me.png"
                   alt="ABF"
                   fill
-                  sizes="28px"
+                  sizes="32px"
                   className="object-cover"
                 />
               </span>
@@ -198,7 +201,7 @@ export default function Navbar() {
                   color: 'var(--lime)',
                   letterSpacing: '0.14em',
                 }}
-                className="text-sm"
+                className="text-base"
               >
                 ABF
               </span>
@@ -207,9 +210,9 @@ export default function Navbar() {
               onClick={closeDrawer}
               aria-label="Close Menu"
               type="button"
-              className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
             >
-              <X size={14} />
+              <X size={15} />
             </button>
           </div>
 
@@ -228,23 +231,23 @@ export default function Navbar() {
           <div className="flex gap-2 justify-center py-3 border-t border-white/15">
             <button
               type="button"
-              className={`w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition ${
+              className={`w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition ${
                 isPlaying ? 'bg-[#e4fa6e] text-[#141a14]' : 'bg-white/15 text-white'
               }`}
               onClick={toggleAudio}
               title={isPlaying ? 'Pause music' : 'Play music'}
               aria-label={isPlaying ? 'Pause background music' : 'Play background music'}
             >
-              {isPlaying ? <Volume2 size={15} /> : <VolumeX size={15} />}
+              {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
             </button>
             <button
               type="button"
-              className="w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer transition"
+              className="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center cursor-pointer transition"
               onClick={toggleTheme}
               title="Toggle theme"
               aria-label={theme === 'light' ? 'Switch to Dark Theme' : 'Switch to Light Theme'}
             >
-              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
           </div>
           <div className="text-xs text-white/65 text-center pt-1">Aditya Beckham © 2026</div>
